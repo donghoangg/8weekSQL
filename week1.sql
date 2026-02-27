@@ -56,3 +56,31 @@ INSERT INTO dannys_diner.members
 VALUES
   ('A', '2021-01-07'),
   ('B', '2021-01-09');
+
+USE eight_weekchallenge;
+go
+
+
+-- 1, What is the total amount each customer spent at the restaurant?
+select 
+s.customer_id,
+sum(m.price) as total_revenue
+from dannys_diner.sales s
+join dannys_diner.menu m
+on s.product_id = m.product_id
+group by s.customer_id;
+
+-- 2,How many days has each customer visited the restaurant?
+select 
+datediff(day, min(order_date), getdate()) as days_since_first_visit,
+customer_id
+from dannys_diner.sales
+group by customer_id;
+
+-- 3,What was the first item from the menu purchased by each customer
+SELECT
+s.customer_id,
+m.product_name
+from dannys_diner.sales s 
+join dannys_diner.menu m on s.product_id = m.product_id
+where s.order_date = (select MIN(order_date) from dannys_diner.sales where customer_id = s.customer_id);
